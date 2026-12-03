@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Graffiti Gazetteer – Landing Page Options</title>
+
+        <!-- Bootstrap 5 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Lucide Icons -->
+        <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+
+
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                background: #f1f5f9;
+                color: #1e293b;
+                font-family: Arial, Helvetica, sans-serif;
+                overflow-x: hidden;
+            }
+
+            button {
+                cursor: pointer;
+            }
+
+            button:focus-visible {
+                outline: 3px solid #60a5fa;
+                outline-offset: 3px;
+            }
+
+
+            /* Option A – Editorial Sandstone */
+            .design-a {
+                font-family: 'Source Sans 3', sans-serif;
+            }
+
+            .design-a h1,
+            .design-a h2,
+            .design-a h3 {
+                font-family: 'Merriweather', serif;
+            }
+
+            /* Option B – Research Gateway */
+            .design-b {
+                font-family: 'Inter', sans-serif;
+            }
+
+            /* Option C – Wall of Marks */
+            .design-c {
+                font-family: 'Inter', sans-serif;
+            }
+
+            /* Monospace elements */
+            .design-c .graffiti-tags {
+                font-family: monospace;
+            }
+
+            /* =====================================
+   APPLICATION TOOLBAR
+===================================== */
+
+            .toolbar {
+                background: white;
+                padding: 20px 24px;
+                box-shadow: 0 2px 8px #00000010;
+                position: relative;
+                z-index: 10;
+            }
+
+            .toolbar h1 {
+                font-size: 21px;
+                font-weight: 700;
+                margin: 0;
+            }
+
+            .toolbar p {
+                font-size: 12px;
+                color: #64748b;
+                margin: 6px 0 16px;
+            }
+
+            .controls {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .control {
+                border: none;
+                padding: 10px 15px;
+                border-radius: 7px;
+                background: #e2e8f0;
+                color: #334155;
+                font-size: 12px;
+                font-weight: 700;
+            }
+
+            .control.active {
+                background: #1e293b;
+                color: white;
+            }
+
+            .device-controls {
+                display: flex;
+                gap: 5px;
+                margin-left: auto;
+            }
+
+            .device-controls .control {
+                min-width: 42px;
+                font-size: 17px;
+            }
+
+            /* =====================================
+   WORKSPACE AND PREVIEW
+===================================== */
+
+            .workspace {
+                width: 100%;
+                padding: 24px;
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+            }
+
+            .preview {
+                width: 100%;
+                max-width: 1100px;
+                min-width: 0;
+                background: white;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 10px 30px #00000020;
+                transition: max-width .25s;
+            }
+
+            .preview.mobile {
+                max-width: 390px;
+                border: 8px solid #1e293b;
+                border-radius: 30px;
+            }
+
+            .design {
+                width: 100%;
+                overflow: hidden;
+            }
+
+            /* Small interface icons only */
+            .design i svg {
+                width: 22px;
+                height: 22px;
+                vertical-align: middle;
+                flex-shrink: 0;
+            }
+
+            /* Main stone-wall illustration */
+            .design .illustration {
+                display: block;
+                width: 100%;
+                max-width: 650px;
+                height: auto;
+                margin: 0 auto;
+            }
+
+            /* =====================================
+   GENERAL DESIGN COMPONENTS
+===================================== */
+
+            .faculty-bar {
+                padding: 9px 18px;
+                font-size: 11px;
+                background: #e5e7eb;
+                color: #4b5563;
+            }
+
+            .site-header {
+                padding: 18px 25px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 15px;
+                position: relative;
+            }
+
+            .logo {
+                font-size: 19px;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+
+            .navigation {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 16px;
+                font-size: 11px;
+            }
+
+            .navigation a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            .navigation a:hover {
+                text-decoration: underline;
+            }
+
+            .menu-button {
+                display: none;
+                background: transparent;
+                border: 0;
+                color: inherit;
+                padding: 5px;
+            }
+
+            .section {
+                padding: 36px 25px;
+            }
+
+            .grid {
+                display: grid;
+                gap: 20px;
+            }
+
+            .grid-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+
+            .grid-hero {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: center;
+                gap: 35px;
+            }
+
+            .grid-hero>div:last-child {
+                width: 100%;
+                min-width: 0;
+            }
+
+            h1,
+            h2,
+            h3,
+            p {
+                overflow-wrap: break-word;
+            }
+
+            h2 {
+                font-size: 21px;
+                font-weight: 700;
+                margin-bottom: 10px;
+            }
+
+            .small {
+                font-size: 12px;
+                line-height: 1.7;
+            }
+
+            .eyebrow {
+                font-size: 11px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            .muted {
+                color: #6b5b4b;
+            }
+
+            .actions {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                margin-top: 22px;
+            }
+
+            .action {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 7px;
+                padding: 12px 17px;
+                border-radius: 5px;
+                font-size: 12px;
+                font-weight: 700;
+                text-decoration: none;
+            }
+
+            .pill {
+                display: inline-block;
+                border-radius: 30px;
+                padding: 5px 10px;
+                font-size: 11px;
+            }
+
+            .card {
+                padding: 19px;
+                border-radius: 9px;
+                background: white;
+            }
+
+            .card h3 {
+                font-size: 14px;
+                font-weight: 700;
+                margin: 12px 0 6px;
+            }
+
+            .card p {
+                font-size: 12px;
+                line-height: 1.6;
+                margin: 0;
+            }
+
+            .dashed {
+                border: 1.5px dashed #9aa8c2 !important;
+                opacity: .7;
+            }
+
+            .footer {
+                padding: 22px 25px;
+                font-size: 11px;
+                line-height: 1.7;
+            }
+
+            .illustration {
+                display: block;
+                width: 100%;
+                max-width: 600px;
+                height: auto;
+                margin: 0 auto;
+            }
+
+            /* =====================================
+   OPTION B SEARCH BOX
+===================================== */
+
+            .search-box {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                max-width: 560px;
+                margin: 25px auto 0;
+                background: white;
+                color: #7b8aa8;
+                border-radius: 8px;
+                padding: 8px 12px;
+                text-align: left;
+                min-height: 48px;
+            }
+
+            .search-box input {
+                width: 100%;
+                min-width: 0;
+                border: none;
+                outline: none;
+                font-size: 12px;
+                color: #334155;
+            }
+
+            .search-box button {
+                border: none;
+                padding: 9px 17px;
+                border-radius: 5px;
+                background: #2f6fed;
+                color: white;
+                font-size: 12px;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+
+            .search-tags {
+                display: flex;
+                justify-content: center;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin-top: 16px;
+            }
+
+            /* =====================================
+   OPTION C
+===================================== */
+
+            .mark {
+                font: 11px monospace;
+                border: 1px solid #57534e;
+                color: #a8a29e;
+                padding: 5px 8px;
+                border-radius: 4px;
+                display: inline-block;
+            }
+
+            /* =====================================
+   COMPARISON TABLE
+===================================== */
+
+            .compare-panel {
+                background: white;
+                border-radius: 12px;
+                padding: 24px;
+                width: 100%;
+                max-width: 1000px;
+                overflow-x: auto;
+            }
+
+            .compare-panel table {
+                width: 100%;
+                min-width: 650px;
+                border-collapse: collapse;
+                font-size: 13px;
+            }
+
+            .compare-panel th,
+            .compare-panel td {
+                text-align: left;
+                padding: 13px 10px;
+                vertical-align: top;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            .compare-panel th {
+                color: #1e293b;
+            }
+
+            .note {
+                font-size: 11px;
+                color: #64748b;
+                margin-top: 18px;
+            }
+
+            /* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
+            @media (max-width: 850px) {
+
+                .navigation {
+                    display: none;
+                }
+
+                .menu-button {
+                    display: inline-flex;
+                }
+
+                .navigation.nav-open {
+                    display: flex;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    right: 0;
+                    z-index: 20;
+                    background: inherit;
+                    padding: 18px 25px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    border-top: 1px solid #8883;
+                    box-shadow: 0 5px 10px #00000015;
+                }
+
+                .grid-3 {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+            }
+
+            /* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+            @media (max-width: 600px) {
+
+                .toolbar {
+                    padding: 16px;
+                }
+
+                .toolbar h1 {
+                    font-size: 18px;
+                }
+
+                .workspace {
+                    padding: 10px;
+                }
+
+                .preview {
+                    border-radius: 6px;
+                }
+
+                .preview.mobile {
+                    border-width: 5px;
+                    border-radius: 23px;
+                }
+
+                .section {
+                    padding: 25px 18px;
+                }
+
+                .site-header {
+                    padding: 15px 18px;
+                }
+
+                .logo {
+                    font-size: 16px;
+                }
+
+                .grid-hero,
+                .grid-2,
+                .grid-3 {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+
+                .grid-4 {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+                .controls {
+                    gap: 6px;
+                }
+
+                .control {
+                    padding: 9px 10px;
+                    font-size: 10px;
+                }
+
+                .device-controls {
+                    margin-left: 0;
+                }
+
+                .actions {
+                    gap: 8px;
+                }
+
+                .action {
+                    padding: 11px 12px;
+                    font-size: 11px;
+                }
+
+                .compare-panel {
+                    padding: 15px;
+                }
+
+                .search-box {
+                    padding: 7px;
+                }
+
+                .search-box button {
+                    padding: 9px;
+                }
+
+            }
+
+            /* =====================================
+   SMALL MOBILE
+===================================== */
+
+            @media (max-width: 360px) {
+
+                .grid-4 {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+
+                .control {
+                    padding: 8px;
+                }
+
+                .toolbar h1 {
+                    font-size: 16px;
+                }
+
+            }
+
+            /* Simulated mobile preview also works
+   when the real browser is desktop. */
+
+            .preview.mobile .grid-hero,
+            .preview.mobile .grid-2,
+            .preview.mobile .grid-3 {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .preview.mobile .grid-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .preview.mobile .navigation {
+                display: none;
+            }
+
+            .preview.mobile .menu-button {
+                display: inline-flex;
+            }
+
+            .preview.mobile .navigation.nav-open {
+                display: flex;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                z-index: 20;
+                background: inherit;
+                padding: 18px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .preview.mobile .section {
+                padding: 25px 18px;
+            }
+
+            /* Large screens */
+            @media (min-width: 1200px) {
+                .illustration {
+                    max-width: 650px;
+                }
+            }
+
+            /* Tablets */
+            @media (max-width: 850px) {
+                .grid-hero {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 20px;
+                }
+
+                .illustration {
+                    max-width: 100%;
+                }
+            }
+
+            /* Mobile */
+            @media (max-width: 600px) {
+                .grid-hero {
+                    grid-template-columns: 1fr;
+                }
+
+                .illustration {
+                    width: 100%;
+                    max-width: 100%;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- =====================================
+     MAIN TOOLBAR
+===================================== -->
+
+        <header class="toolbar">
+
+            <h1>Graffiti Gazetteer: landing page options</h1>
+
+            <p>
+                Concept previews for team discussion.
+                Text in [brackets] is placeholder copy.
+            </p>
+
+            <div class="controls">
+
+                <button class="control active" data-tab="A">
+                    A · Editorial Sandstone
+                </button>
+
+                <button class="control" data-tab="B">
+                    B · Research Gateway
+                </button>
+
+                <button class="control" data-tab="C">
+                    C · Wall of Marks
+                </button>
+
+                <button class="control" data-tab="compare">
+                    Compare
+                </button>
+
+                <div class="device-controls" id="devices">
+
+                    <button class="control active" id="desktopBtn" title="Desktop preview">
+                        <i data-lucide="monitor"></i>
+                    </button>
+
+                    <button class="control" id="mobileBtn" title="Mobile preview">
+                        <i data-lucide="smartphone"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+     WORKSPACE
+===================================== -->
+
+        <main class="workspace">
+
+            <div id="preview" class="preview"></div>
+
+            <div id="comparison" class="compare-panel" hidden></div>
+
+        </main>
+
+
+        <script>
+
+            /* =====================================
+               SHARED CONTENT
+            ===================================== */
+
+            const nav = [
+                "About",
+                "People and collaboration",
+                "Research updates",
+                "Research development",
+                "Resources",
+                "Contact"
+            ];
+
+            const icon = (name, size = 22) => `
+    <i data-lucide="${name}"
+       style="width:${size}px;height:${size}px">
+    </i>
+`;
+
+            const facultyBar = `
+    <div class="faculty-bar">
+        Faculty header and standard navigation (template placeholder)
+    </div>
+`;
+
+            const footer = (dark = false) => `
+    <div class="footer"
+         style="
+            background:${dark ? '#0c0a09' : '#e5e7eb'};
+            color:${dark ? '#a8a29e' : '#4b5563'};
+         ">
+
+        Faculty footer · accessibility and privacy routes ·
+        contact (template placeholder)
+
+    </div>
+`;
+
+            const header = (dark = false) => `
+    <div class="site-header"
+         style="
+            border-bottom:1px solid ${dark ? '#44403c' : '#e5dfd3'};
+         ">
+
+        <span class="logo">
+            Graffiti Gazetteer
+        </span>
+
+        <button class="menu-button"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                onclick="toggleNavigation(this)">
+
+            ${icon("menu", 24)}
+
+        </button>
+
+        <nav class="navigation">
+
+            ${nav.map(n => `
+                <a href="#" onclick="return false">${n}</a>
+            `).join("")}
+
+        </nav>
+
+    </div>
+`;
+
+            const pill = (text, style = "") => `
+    <span class="pill" style="${style}">
+        ${text}
+    </span>
+`;
+
+
+            /* =====================================
+               ILLUSTRATION
+            ===================================== */
+
+            const illustration = `
+
+<svg class="illustration"
+     viewBox="0 0 300 220"
+     role="img"
+     aria-label="Illustrative stone wall with markings">
+
+    <rect width="300" height="220" fill="#d9c9a8"/>
+
+    ${[0, 1, 2, 3].map(r =>
+                [0, 1, 2].map(c => `
+
+            <rect
+                x="${(r % 2 ? -40 : 0) + c * 110 + 5}"
+                y="${r * 55 + 4}"
+                width="104"
+                height="49"
+                rx="3"
+                fill="${['#cdbb94', '#d4c39e', '#c6b38a'][(r + c) % 3]}"
+                stroke="#a99466"
+                stroke-width="1.5"
+            />
+
+        `).join("")
+            ).join("")}
+
+    <g stroke="#7a5a35"
+       stroke-width="2.5"
+       stroke-linecap="round"
+       fill="none">
+
+        <path d="M60 40v22 M70 40v22 M80 40v22 M90 40v22 M54 51l42 -4"/>
+
+        <path d="M170 90q14 -22 28 0t28 0"/>
+
+        <circle cx="90" cy="150" r="11"/>
+
+        <path d="M90 139v22 M79 150h22 M200 165l16 -18l16 18z"/>
+
+    </g>
+
+    <rect y="198"
+          width="300"
+          height="22"
+          fill="rgba(0,0,0,.55)"/>
+
+    <text x="10"
+          y="213"
+          font-size="10"
+          fill="white">
+
+        Illustration only, not an actual inscription
+
+    </text>
+
+</svg>
+`;
+
+
+            /* =====================================
+               OPTION A: EDITORIAL SANDSTONE
+            ===================================== */
+
+            function optionA() {
+
+                const ink = "#2b2118";
+                const acc = "#b4572d";
+                const bg = "#faf6ee";
+                const stone = "#e9dfcc";
+
+                const card = (ic, title, desc, dashed = false) => `
+
+        <div class="card ${dashed ? 'dashed' : ''}"
+             style="border:1.5px solid ${stone}">
+
+            <div style="color:${acc}">
+                ${icon(ic)}
+            </div>
+
+            <h3>${title}</h3>
+
+            <p style="color:#6b5b4b">
+                ${desc}
+            </p>
+
+        </div>
+
+    `;
+
+                return `
+
+    <div class="design design-a"
+         style="background:${bg};color:${ink};font-family:Georgia,serif">
+
+        ${facultyBar}
+
+        ${header()}
+
+        <!-- HERO -->
+
+        <section class="section grid grid-hero">
+
+            <div>
+
+                <p class="eyebrow" style="color:${acc}">
+                    Secondary epigraphy in Egypt
+                </p>
+
+                <h1 style="font-size:clamp(32px,4vw,46px);line-height:1.1;font-weight:700">
+
+                    The stories scratched into stone
+
+                </h1>
+
+                <p class="small muted" style="font-family:Arial">
+
+                    Connecting inscriptions, images and context
+                    across Egypt's monuments, from ancient
+                    graffiti onward. [Draft copy for team review]
+
+                </p>
+
+                <div class="actions" style="font-family:Arial">
+
+                    <a href="#resources"
+                       class="action"
+                       style="background:${acc};color:white">
+
+                        Explore the Gazetteer
+                        ${icon("arrow-right", 15)}
+
+                    </a>
+
+                    <a href="#about"
+                       class="action"
+                       style="border:2px solid ${ink};color:${ink}">
+
+                        About the project
+
+                    </a>
+
+                </div>
+
+                <p class="small muted mt-3"
+                   style="font-family:Arial">
+
+                    ${icon("info", 14)}
+
+                    Research infrastructure under construction;
+                    currently a small sample.
+
+                </p>
+
+            </div>
+
+            <div>
+                ${illustration}
+            </div>
+
+        </section>
+
+
+        <!-- RATIONALE -->
+
+        <section class="section grid grid-2" id="about">
+
+            <div>
+
+                <h2>Why this matters</h2>
+
+                <p class="small muted">
+
+                    Graffiti are widespread, under-studied
+                    evidence of ordinary and elite lives.
+                    [Placeholder]
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <h2>What we are doing</h2>
+
+                <p class="small muted">
+
+                    Current work first, then proposed work.
+                    [Placeholder]
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESOURCES -->
+
+        <section class="section" id="resources"
+                 style="background:${stone}">
+
+            <h2>Explore the resources</h2>
+
+            <div class="grid grid-3 mt-4">
+
+                ${card(
+                    "search",
+                    "Search the Gazetteer",
+                    "Browse and search inscription records."
+                )}
+
+                ${card(
+                    "image",
+                    "SDS image catalogue",
+                    "Separate visual resource with image metadata."
+                )}
+
+                ${card(
+                    "book-open",
+                    "Bibliography",
+                    "Shown only once location and owner are confirmed.",
+                    true
+                )}
+
+            </div>
+
+        </section>
+
+
+        <!-- UPDATES -->
+
+        <section class="section grid grid-2">
+
+            <div class="card">
+
+                ${pill(
+                    "Latest research update",
+                    `background:${stone}`
+                )}
+
+                <h3>[Dated, verified update title]</h3>
+
+                <p class="muted">
+                    1 to 2 sentence summary.
+                    Owner and review date recorded.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                ${pill(
+                    "Developing the research",
+                    `background:${stone}`
+                )}
+
+                <h3>[One question under exploration]</h3>
+
+                <p class="muted">
+                    Status: Scoping · related links
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PEOPLE -->
+
+        <section class="section">
+
+            <h2>People and collaboration</h2>
+
+            <p class="small muted">
+                Approved names, roles and organisations only.
+            </p>
+
+        </section>
+
+        ${footer()}
+
+    </div>
+
+    `;
+            }
+
+
+            /* =====================================
+               OPTION B: RESEARCH GATEWAY
+            ===================================== */
+
+            function optionB() {
+
+                const navy = "#14284b";
+                const blue = "#2f6fed";
+                const light = "#f3f6fb";
+
+                const resource = (ic, title, desc, dashed = false) => `
+
+        <div class="card ${dashed ? 'dashed' : ''}"
+             style="box-shadow:0 2px 10px #14284b19">
+
+            <div style="color:${blue};display:flex;justify-content:space-between">
+
+                ${icon(ic)}
+
+                ${icon("arrow-right", 16)}
+
+            </div>
+
+            <h3 style="color:${navy}">
+                ${title}
+            </h3>
+
+            <p style="color:#5b6b86">
+                ${desc}
+            </p>
+
+        </div>
+
+    `;
+
+                return `
+
+    <div class="design design-b"
+         style="background:${light};color:${navy}">
+
+        ${facultyBar}
+
+        ${header()}
+
+
+        <!-- HERO SEARCH -->
+
+        <section class="section text-center"
+                 style="
+                    background:linear-gradient(135deg,${navy},#1f4182);
+                    color:white;
+                    padding-top:55px;
+                    padding-bottom:55px;
+                 ">
+
+            <h1 style="font-size:clamp(30px,4vw,43px);font-weight:700">
+
+                Search Egypt's graffiti
+
+            </h1>
+
+            <p class="small" style="color:#c9d6f0">
+
+                Inscriptions, images and context in one
+                research gateway. [Draft copy]
+
+            </p>
+
+            <form class="search-box"
+                  onsubmit="event.preventDefault();alert('Connect this search box to the Gazetteer search interface.');">
+
+                ${icon("search", 20)}
+
+                <input type="search"
+                       placeholder="Search by site, language, content or period"
+                       aria-label="Search the Gazetteer">
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+            <div class="search-tags">
+
+                ${[
+                        "By site",
+                        "By language or script",
+                        "By period",
+                        "By content"
+                    ].map(x =>
+                        pill(x, "background:#ffffff26;color:white")
+                    ).join("")}
+
+            </div>
+
+            <p class="small mt-4" style="color:#c9d6f0">
+
+                ${icon("info", 14)}
+
+                Under construction: currently a small sample
+
+            </p>
+
+        </section>
+
+
+        <!-- RESOURCES -->
+
+        <section class="section">
+
+            <div class="grid grid-3">
+
+                ${resource(
+                        "search",
+                        "Search the Gazetteer",
+                        "Research interface for records."
+                    )}
+
+                ${resource(
+                        "image",
+                        "SDS image catalogue",
+                        "Separate image resource."
+                    )}
+
+                ${resource(
+                        "book-open",
+                        "Bibliography",
+                        "Hidden until confirmed.",
+                        true
+                    )}
+
+            </div>
+
+        </section>
+
+
+        <!-- UPDATES -->
+
+        <section class="section grid"
+                 style="grid-template-columns:2fr 1fr">
+
+            <div class="card">
+
+                ${pill(
+                        "Latest update",
+                        `background:${light};color:${blue}`
+                    )}
+
+                <h3>[Dated, verified update title]</h3>
+
+                <p style="color:#5b6b86">
+                    Short summary with link to full report.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                ${pill(
+                        "Research development",
+                        `background:${light};color:${blue}`
+                    )}
+
+                <h3>[Question under exploration]</h3>
+
+                <p style="color:#5b6b86">
+                    Status: Scoping.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="section" style="background:white">
+
+            <h2>About the project</h2>
+
+            <p class="small" style="color:#5b6b86">
+
+                Rationale, aims, what exists now
+                and what comes next. [Placeholder]
+
+            </p>
+
+            <h2 class="mt-4">People and collaboration</h2>
+
+            <p class="small" style="color:#5b6b86">
+
+                Approved names and organisations only.
+
+            </p>
+
+        </section>
+
+        ${footer()}
+
+    </div>
+
+    `;
+            }
+
+
+            /* =====================================
+               OPTION C: WALL OF MARKS
+            ===================================== */
+
+            function optionC() {
+
+                const bg = "#1c1917";
+                const ochre = "#e0a458";
+                const sand = "#e7e0d4";
+                const mute = "#a8a29e";
+
+                const tile = (ic, title, desc) => `
+
+        <div class="card"
+             style="background:#292524;border:1px solid #44403c">
+
+            <div style="color:${ochre}">
+                ${icon(ic)}
+            </div>
+
+            <h3 style="color:${sand}">
+                ${title}
+            </h3>
+
+            <p style="color:${mute}">
+                ${desc}
+            </p>
+
+        </div>
+
+    `;
+
+                const marks = [
+                    "names",
+                    "prayers",
+                    "figures",
+                    "tags",
+                    "dates",
+                    "visitors",
+                    "scribes",
+                    "markings"
+                ];
+
+                return `
+
+    <div class="design design-c"
+         style="background:${bg};color:${sand}">
+
+        ${facultyBar}
+
+        <div class="site-header"
+             style="border-bottom:1px solid #44403c">
+
+            <span class="logo" style="color:${ochre}">
+                Graffiti Gazetteer
+            </span>
+
+            <button class="menu-button"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    onclick="toggleNavigation(this)">
+
+                ${icon("menu", 24)}
+
+            </button>
+
+            <nav class="navigation">
+
+                ${nav.map(n => `
+                    <a href="#" onclick="return false">${n}</a>
+                `).join("")}
+
+            </nav>
+
+        </div>
+
+
+        <!-- HERO -->
+
+        <section class="section">
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+
+                ${marks.map((x, i) => `
+
+                    <span class="mark"
+                          style="transform:rotate(${i % 3 - 1}deg)">
+
+                        ${x}
+
+                    </span>
+
+                `).join("")}
+
+            </div>
+
+            <h1 style="
+                font-size:clamp(43px,6vw,70px);
+                line-height:1;
+                font-weight:700;
+                margin-bottom:22px;
+                ">
+
+                Every wall<br>
+                has a <span style="color:${ochre}">voice.</span>
+
+            </h1>
+
+            <p class="small"
+               style="color:${mute};max-width:520px">
+
+                A growing research infrastructure for graffiti
+                across Egypt: who wrote them, where, and why.
+                [Draft copy]
+
+            </p>
+
+            <div class="actions">
+
+                <a href="#resourcesC"
+                   class="action"
+                   style="background:${ochre};color:${bg}">
+
+                    Explore the Gazetteer
+                    ${icon("arrow-right", 15)}
+
+                </a>
+
+                <a href="#aboutC"
+                   class="action"
+                   style="border:2px solid ${ochre};color:${ochre}">
+
+                    About the project
+
+                </a>
+
+            </div>
+
+            <p class="small mt-4" style="color:${mute}">
+
+                ${icon("info", 14)}
+
+                Under construction; currently a small sample.
+
+            </p>
+
+        </section>
+
+
+        <!-- FOUR WAYS IN -->
+
+        <section class="section"
+                 style="background:#292524">
+
+            <p class="eyebrow" style="color:${ochre}">
+                Four ways in
+            </p>
+
+            <div class="grid grid-4 mt-3">
+
+                ${tile(
+                    "map-pin",
+                    "Sites",
+                    "Where graffiti appear"
+                )}
+
+                ${tile(
+                    "file-text",
+                    "Inscriptions",
+                    "Texts and figures"
+                )}
+
+                ${tile(
+                    "users",
+                    "People",
+                    "Writers and visitors"
+                )}
+
+                ${tile(
+                    "layers",
+                    "Images",
+                    "SDS catalogue (separate)"
+                )}
+
+            </div>
+
+        </section>
+
+
+        <!-- UPDATES -->
+
+        <section class="section grid grid-2">
+
+            <div>
+
+                ${pill(
+                    "Latest research update",
+                    `background:#44403c;color:${ochre}`
+                )}
+
+                <h3 class="mt-3">
+                    [Dated, verified update title]
+                </h3>
+
+                <p class="small" style="color:${mute}">
+                    Short summary and link.
+                </p>
+
+            </div>
+
+            <div>
+
+                ${pill(
+                    "Developing the research · Scoping",
+                    `background:#44403c;color:${ochre}`
+                )}
+
+                <h3 class="mt-3">
+                    [Question under exploration]
+                </h3>
+
+                <p class="small" style="color:${mute}">
+                    Why it matters, evidence explored, next review date.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESOURCES -->
+
+        <section class="section" id="resourcesC">
+
+            <h2>Resources</h2>
+
+            <div class="actions small">
+
+                <a href="#" onclick="return false"
+                   class="action"
+                   style="border:1px solid #57534e;color:${sand}">
+
+                    ${icon("search", 15)}
+                    Gazetteer browse view
+
+                </a>
+
+                <a href="#" onclick="return false"
+                   class="action"
+                   style="border:1px solid #57534e;color:${sand}">
+
+                    ${icon("image", 15)}
+                    SDS image catalogue
+
+                </a>
+
+                <span class="action"
+                      style="border:1px dashed #57534e;color:${mute}">
+
+                    ${icon("book-open", 15)}
+                    Bibliography (when confirmed)
+
+                </span>
+
+            </div>
+
+            <h2 class="mt-5" id="aboutC">
+                People and collaboration
+            </h2>
+
+            <p class="small" style="color:${mute}">
+                Approved names and organisations only.
+            </p>
+
+        </section>
+
+        ${footer(true)}
+
+    </div>
+
+    `;
+            }
+
+
+            /* =====================================
+               COMPARISON DATA
+            ===================================== */
+
+            const comparison = [
+
+                [
+                    "Feel",
+                    "Warm, academic, museum-like",
+                    "Clean, modern, search-first",
+                    "Bold, dark, distinctive"
+                ],
+
+                [
+                    "Main message",
+                    "The story and the research",
+                    "Find records quickly",
+                    "Inscriptions have voices"
+                ],
+
+                [
+                    "Best for",
+                    "Public, students, funders",
+                    "Researchers, returning users",
+                    "Conference and outreach impact"
+                ],
+
+                [
+                    "Hero visual",
+                    "Labelled illustration (stone wall)",
+                    "Search box, no image needed",
+                    "Typography only, no image"
+                ],
+
+                [
+                    "Risk",
+                    "Illustration must stay clearly labelled",
+                    "Search box must lead to the real Gazetteer search",
+                    "Dark theme needs careful contrast checks"
+                ],
+
+                // [
+                //     "Bootstrap effort",
+                //     "Low to medium",
+                //     "Low",
+                //     "Medium (custom dark theme)"
+                // ]
+
+            ];
+
+
+            /* =====================================
+               SHOW COMPARISON
+            ===================================== */
+
+            function showComparison() {
+
+                const preview = document.getElementById("preview");
+                const panel = document.getElementById("comparison");
+
+                preview.hidden = true;
+                panel.hidden = false;
+
+                panel.innerHTML = `
+
+        <h2 class="mb-4">
+            Compare the three concepts
+        </h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th></th>
+
+                    <th>A · Editorial Sandstone</th>
+
+                    <th>B · Research Gateway</th>
+
+                    <th>C · Wall of Marks</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                ${comparison.map(row => `
+
+                    <tr>
+
+                        <td><strong>${row[0]}</strong></td>
+
+                        <td>${row[1]}</td>
+
+                        <td>${row[2]}</td>
+
+                        <td>${row[3]}</td>
+
+                    </tr>
+
+                `).join("")}
+
+            </tbody>
+
+        </table>
+
+        <p class="note">
+
+            <i data-lucide="mail"></i>
+
+            All options use the same content structure from
+            the design brief. The team can mix elements,
+            for example B's search with A's palette.
+
+        </p>
+
+    `;
+
+                createIcons();
+
+            }
+
+
+            /* =====================================
+               APPLICATION STATE
+            ===================================== */
+
+            let currentTab = "A";
+            let mobile = false;
+
+
+            /* =====================================
+               ICON INITIALISATION
+            ===================================== */
+
+            function createIcons() {
+
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
+
+            }
+
+
+            /* =====================================
+               NAVIGATION TOGGLE
+            ===================================== */
+
+            function toggleNavigation(button) {
+
+                const navElement = button.parentElement.querySelector(".navigation");
+
+                if (!navElement) return;
+
+                navElement.classList.toggle("nav-open");
+
+                button.setAttribute(
+                    "aria-expanded",
+                    navElement.classList.contains("nav-open")
+                );
+
+            }
+
+
+            /* =====================================
+               RENDER SELECTED DESIGN
+            ===================================== */
+
+            function render() {
+
+                const preview = document.getElementById("preview");
+
+                const comparisonPanel =
+                    document.getElementById("comparison");
+
+                /* Update design buttons */
+
+                document.querySelectorAll("[data-tab]").forEach(button => {
+
+                    button.classList.toggle(
+                        "active",
+                        button.dataset.tab === currentTab
+                    );
+
+                });
+
+                /* Hide device controls for comparison */
+
+                document.getElementById("devices").style.display =
+                    currentTab === "compare" ? "none" : "flex";
+
+                /* Comparison view */
+
+                if (currentTab === "compare") {
+
+                    showComparison();
+
+                    return;
+
+                }
+
+                /* Normal preview */
+
+                preview.hidden = false;
+
+                comparisonPanel.hidden = true;
+
+                preview.classList.toggle("mobile", mobile);
+
+                /* Select design */
+
+                const designs = {
+                    A: optionA,
+                    B: optionB,
+                    C: optionC
+                };
+
+                preview.innerHTML = designs[currentTab]();
+
+                /* Restore icons */
+
+                createIcons();
+
+            }
+
+
+            /* =====================================
+               DESIGN TAB EVENT LISTENERS
+            ===================================== */
+
+            document.querySelectorAll("[data-tab]").forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    currentTab = button.dataset.tab;
+
+                    render();
+
+                });
+
+            });
+
+
+            /* =====================================
+               DESKTOP PREVIEW
+            ===================================== */
+
+            document.getElementById("desktopBtn")
+                .addEventListener("click", () => {
+
+                    mobile = false;
+
+                    updateDeviceButtons();
+
+                    render();
+
+                });
+
+
+            /* =====================================
+               MOBILE PREVIEW
+            ===================================== */
+
+            document.getElementById("mobileBtn")
+                .addEventListener("click", () => {
+
+                    mobile = true;
+
+                    updateDeviceButtons();
+
+                    render();
+
+                });
+
+
+            /* =====================================
+               UPDATE DEVICE BUTTONS
+            ===================================== */
+
+            function updateDeviceButtons() {
+
+                document.getElementById("desktopBtn")
+                    .classList.toggle("active", !mobile);
+
+                document.getElementById("mobileBtn")
+                    .classList.toggle("active", mobile);
+
+            }
+
+
+            /* =====================================
+               INITIALISE APPLICATION
+            ===================================== */
+
+            render();
+
+        </script>
+
+    </body>
+
+</html>
